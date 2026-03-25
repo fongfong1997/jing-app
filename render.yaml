@@ -14,5 +14,11 @@ services:
         sync: false
       - key: PG_POOL_SIZE
         value: 5
-      - key: OPENAI_MODEL
-        value: gpt-5
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: openai/gpt-5
+      - key: OPENROUTER_SITE_URL
+        value: https://github.com/fongfong1997/jing-app
+      - key: OPENROUTER_APP_NAME
+        value: 镜

@@ -23,13 +23,17 @@
 
 - `DATABASE_URL`
   - 使用 Neon 提供的 `postgresql://...` 连接串
-- `OPENAI_API_KEY`
-  - 如果要启用真实 AI 解读
+- `OPENROUTER_API_KEY`
+  - 使用 OpenRouter 提供的 API Key
 
 可选：
 
-- `OPENAI_MODEL`
-  - 默认已写成 `gpt-5`
+- `OPENROUTER_MODEL`
+  - 默认已写成 `openai/gpt-5`
+- `OPENROUTER_SITE_URL`
+  - 默认已写成 GitHub 仓库地址
+- `OPENROUTER_APP_NAME`
+  - 默认已写成 `镜`
 - `WX_APPID`
 - `WX_APP_SECRET`
 - `WX_SUBSCRIBE_TEMPLATE_DAILY`
@@ -48,7 +52,7 @@ Render 日志里应看到服务启动，访问：
 应返回类似：
 
 ```json
-{"ok":true,"model":"gpt-5","hasKey":true,"dbConnected":true}
+{"ok":true,"provider":"openrouter","model":"openai/gpt-5","hasKey":true,"dbConnected":true}
 ```
 
 如果 `dbConnected` 是 `false`，优先检查 `DATABASE_URL`。

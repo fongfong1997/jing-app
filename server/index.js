@@ -42,6 +42,10 @@ const {
 const PORT = Number(process.env.PORT || 8787);
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
 const OPENAI_MODEL = process.env.OPENAI_MODEL || "gpt-5";
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
+const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "openai/gpt-5";
+const OPENROUTER_SITE_URL = process.env.OPENROUTER_SITE_URL || "https://github.com/fongfong1997/jing-app";
+const OPENROUTER_APP_NAME = process.env.OPENROUTER_APP_NAME || "镜";
 const WX_APPID = process.env.WX_APPID || "";
 const WX_APP_SECRET = process.env.WX_APP_SECRET || "";
 const WX_SUBSCRIBE_TEMPLATE_DAILY = process.env.WX_SUBSCRIBE_TEMPLATE_DAILY || "TEMPLATE_ID_DAILY_FORTUNE";
@@ -58,6 +62,35 @@ const plans = {
     amount: 19900
   }
 };
+
+function getAiProvider() {
+  if (OPENAI_API_KEY) {
+    return {
+      kind: "openai",
+      key: OPENAI_API_KEY,
+      model: OPENAI_MODEL,
+      hasKey: true
+    };
+  }
+
+  if (OPENROUTER_API_KEY) {
+    return {
+      kind: "openrouter",
+      key: OPENROUTER_API_KEY,
+      model: OPENROUTER_MODEL,
+      hasKey: true
+    };
+  }
+
+  return {
+    kind: "fallback",
+    key: "",
+    model: "local-fallback",
+    hasKey: false
+  };
+}
+
+const AI_PROVIDER = getAiProvider();
 
 const schema = {
   type: "object",
@@ -154,8 +187,9 @@ const server = http.createServer(async (req, res) => {
       const dbConnected = await pingDatabase().catch(() => false);
       sendJson(res, 200, {
         ok: true,
-        model: OPENAI_MODEL,
-        hasKey: Boolean(OPENAI_API_KEY),
+        provider: AI_PROVIDER.kind,
+        model: AI_PROVIDER.model,
+        hasKey: AI_PROVIDER.hasKey,
         dbConnected
       });
       return;
@@ -170,7 +204,9 @@ const server = http.createServer(async (req, res) => {
             premium: WX_SUBSCRIBE_TEMPLATE_PREMIUM
           },
           payEnabled: Boolean(WX_PAY_MCHID && WX_PAY_CERT_SERIAL && WX_PAY_PRIVATE_KEY_PATH && WX_PAY_NOTIFY_URL && WX_APPID),
-          aiEnabled: Boolean(OPENAI_API_KEY)
+          aiEnabled: AI_PROVIDER.hasKey,
+          aiProvider: AI_PROVIDER.kind,
+          aiModel: AI_PROVIDER.model
         }
       });
       return;
@@ -273,7 +309,7 @@ const server = http.createServer(async (req, res) => {
       const body = await readJson(req);
       const profile = normalizeProfile(body);
       const user = await findUserFromRequest(req);
-      const reading = OPENAI_API_KEY ? await createLifeReading(profile) : buildLifeReadingFallback(profile);
+      const reading = AI_PROVIDER.hasKey ? await createLifeReading(profile) : buildLifeReadingFallback(profile);
       if (user) {
         await saveReading(user.id, profile, reading);
       }
@@ -281,8 +317,8 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         data: reading,
         meta: {
-          source: OPENAI_API_KEY ? "openai" : "fallback",
-          model: OPENAI_API_KEY ? OPENAI_MODEL : "local-fallback"
+          source: AI_PROVIDER.hasKey ? AI_PROVIDER.kind : "fallback",
+          model: AI_PROVIDER.hasKey ? AI_PROVIDER.model : "local-fallback"
         }
       });
       return;
@@ -305,7 +341,7 @@ const server = http.createServer(async (req, res) => {
       const profile = normalizeProfile(body);
       const user = await findUserFromRequest(req);
       const chart = await buildBaziChart(body);
-      const reading = OPENAI_API_KEY ? await createBaziAgentReading(profile, chart) : buildBaziAgentFallback(profile, chart);
+      const reading = AI_PROVIDER.hasKey ? await createBaziAgentReading(profile, chart) : buildBaziAgentFallback(profile, chart);
       if (user) {
         await saveReading(user.id, {
           ...profile,
@@ -316,8 +352,8 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         data: reading,
         meta: {
-          source: OPENAI_API_KEY ? "openai" : "fallback",
-          model: OPENAI_API_KEY ? OPENAI_MODEL : "local-fallback",
+          source: AI_PROVIDER.hasKey ? AI_PROVIDER.kind : "fallback",
+          model: AI_PROVIDER.hasKey ? AI_PROVIDER.model : "local-fallback",
           chart: mapFrontendBaziChart(chart),
           sources: sourceCatalog,
           methodologyChecklist,
@@ -332,7 +368,7 @@ const server = http.createServer(async (req, res) => {
       const body = await readJson(req);
       const profile = normalizeProfile(body);
       const chart = await buildBaziChart(body);
-      const analysis = OPENAI_API_KEY ? await createUsefulGodReading(profile, chart) : buildUsefulGodFallback(profile, chart);
+      const analysis = AI_PROVIDER.hasKey ? await createUsefulGodReading(profile, chart) : buildUsefulGodFallback(profile, chart);
       sendJson(res, 200, {
         ok: true,
         data: analysis
@@ -715,6 +751,15 @@ async function createLifeReading(profile) {
     `关联日历日期：${profile.selectedDate || "未指定"}`
   ].join("\n");
 
+  if (AI_PROVIDER.kind === "openrouter") {
+    return createOpenRouterStructuredJson({
+      schemaName: "life_fortune_reading",
+      schema: schema,
+      systemText: "你输出的是算命产品中的娱乐化灵感解读，需要含有东方神秘感、移动端可读性，以及适度的现实建议。",
+      userText: prompt
+    });
+  }
+
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: {
@@ -765,6 +810,22 @@ async function createLifeReading(profile) {
 }
 
 async function createBaziAgentReading(profile, chart) {
+  if (AI_PROVIDER.kind === "openrouter") {
+    return createOpenRouterStructuredJson({
+      schemaName: "bazi_agent_reading",
+      schema: baziAgentSchema,
+      systemText: [
+        "你是中文八字排盘与命理分析 Agent。",
+        "你必须优先判断排盘精度条件是否足够，再给出命理解读。",
+        "你要参考的方法框架包括：穷通宝鉴、滴天髓、三命通会、八字提要、渊海子平、天元巫咸神峰通考。",
+        "如果当前上下文没有这些书的原文片段，只能说“参考这些框架”，不能伪造具体引文。",
+        "当用户提到问真排盘与测测时，要把焦点放在可验证的设置差异：真太阳时、早晚子时、节气换月、出生地经度、时区/夏令时、交运规则。",
+        "不要绝对化宣称某家一定更准，除非已经明确比较双方在相同设置下的排盘结果。"
+      ].join("\n"),
+      userText: buildBaziAgentPrompt(profile, chart)
+    });
+  }
+
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: {
@@ -822,6 +883,22 @@ async function createBaziAgentReading(profile, chart) {
 }
 
 async function createUsefulGodReading(profile, chart) {
+  if (AI_PROVIDER.kind === "openrouter") {
+    return createOpenRouterStructuredJson({
+      schemaName: "useful_god_profile",
+      schema: usefulGodSchema,
+      systemText: [
+        "你是中文八字命理 Agent。",
+        "这次只输出喜用神、忌神和建议。",
+        "必须按渊海子平框架优先判断月令、日主旺衰、扶抑与体用。",
+        "遇到夏土燥局、冬水寒局这类情况，要先看调候，再看单纯扶抑，不要只按五行数量机械计数。",
+        "如果没有原文片段，只能说按渊海子平框架分析，不能伪造引文。",
+        "建议只给心理与行为层面的提醒，不要写颜色、水晶、饰品、摆件、方位吉祥物之类内容。"
+      ].join("\n"),
+      userText: buildUsefulGodPrompt(profile, chart)
+    });
+  }
+
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: {
@@ -891,6 +968,53 @@ function extractOutputText(payload) {
     });
   });
   return texts.join("").trim();
+}
+
+async function createOpenRouterStructuredJson({ schemaName, schema, systemText, userText }) {
+  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+      "HTTP-Referer": OPENROUTER_SITE_URL,
+      "X-Title": OPENROUTER_APP_NAME
+    },
+    body: JSON.stringify({
+      model: OPENROUTER_MODEL,
+      messages: [
+        {
+          role: "system",
+          content: `${systemText}\n\n你必须只返回一个 JSON 对象，不要输出 Markdown、解释或代码块。`
+        },
+        {
+          role: "user",
+          content: `${userText}\n\n请严格按以下 JSON Schema 返回一个对象：${JSON.stringify(schema)}`
+        }
+      ],
+      response_format: {
+        type: "json_object"
+      }
+    })
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`OpenRouter 请求失败: ${response.status} ${errorText}`);
+  }
+
+  const data = await response.json();
+  const content = data.choices?.[0]?.message?.content || "";
+  const outputText = extractJsonObject(content);
+  if (!outputText) throw new Error(`${schemaName} 未返回可解析 JSON`);
+  return JSON.parse(outputText);
+}
+
+function extractJsonObject(text) {
+  if (!text || typeof text !== "string") return "";
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start === -1 || end === -1 || end < start) return "";
+  return text.slice(start, end + 1).trim();
 }
 
 function isWechatPayConfigured() {
