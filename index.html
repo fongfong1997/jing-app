@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>镜湖历 · 运势小程序原型</title>
+  <style>
+    :root {
+      --paper: #d8c3a5;
+      --paper-deep: #b89572;
+      --ink: #26211c;
+      --muted: #5d5147;
+      --wine: #7b4135;
+      --moss: #5e6a4f;
+      --bone: #f1e6d3;
+      --shadow: rgba(27, 19, 14, 0.28);
+      --glass: rgba(255, 245, 230, 0.2);
+      --line: rgba(64, 42, 26, 0.22);
+      --glow: rgba(255, 240, 212, 0.28);
+      --good: #6e7d5d;
+      --mid: #c28842;
+      --bad: #80473a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(129, 72, 54, 0.28), transparent 26%),
+        radial-gradient(circle at 85% 18%, rgba(94, 106, 79, 0.26), transparent 24%),
+        linear-gradient(180deg, #4c352b 0%, #6a4a3d 24%, #8c6751 55%, #b99571 100%);
+      color: var(--ink);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(47, 30, 20, 0.06) 0,
+          rgba(47, 30, 20, 0.06) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        radial-gradient(circle at center, transparent 55%, rgba(39, 24, 17, 0.22) 100%);
+      mix-blend-mode: multiply;
+      opacity: 0.8;
+    }
+
+    .app {
+      width: min(100%, 430px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px 18px;
+      color: #f4e6d0;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .screen {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 1px solid rgba(78, 49, 31, 0.38);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255, 240, 214, 0.22), transparent 28%),
+        linear-gradient(180deg, rgba(245, 231, 210, 0.94) 0%, rgba(211, 188, 157, 0.95) 100%);
+      box-shadow:
+        0 22px 50px var(--shadow),
+        inset 0 1px 0 rgba(255, 250, 240, 0.4);
+    }
+
+    .screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(121, 65, 53, 0.12), transparent 22%),
+        radial-gradient(circle at 80% 24%, rgba(94, 106, 79, 0.12), transparent 24%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='rgba(58,38,26,0.12)' stroke-width='1'%3E%3Cpath d='M25 42c22-20 49-27 80-19s52 29 61 61c9 31 3 60-17 84'/%3E%3Cpath d='M53 167c12-21 34-38 60-44 37-8 72 7 94 36'/%3E%3Cpath d='M27 111c17-10 35-16 54-16 40 0 74 23 92 57'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .header {
+      position: relative;
+      padding: 24px 20px 18px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 247, 236, 0.55);
+      border: 1px solid rgba(82, 53, 35, 0.14);
+      color: var(--wine);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .subcopy {
+      margin-top: 10px;
+      max-width: 300px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .moon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      position: relative;
+      background:
+        radial-gradient(circle at 35% 35%, rgba(255, 251, 243, 0.9), rgba(237, 214, 179, 0.88) 58%, rgba(126, 84, 54, 0.18) 100%);
+      box-shadow:
+        inset 8px -10px 14px rgba(114, 80, 54, 0.2),
+        0 0 0 10px rgba(255, 241, 214, 0.12);
+      flex: 0 0 auto;
+    }
+
+    .moon::before,
+    .moon::after {
+      content: "";
+      position: absolute;
+      background: rgba(119, 88, 64, 0.13);
+      border-radius: 50%;
+    }
+
+    .moon::before {
+      width: 12px;
+      height: 12px;
+      top: 16px;
+      left: 18px;
+    }
+
+    .moon::after {
+      width: 16px;
+      height: 16px;
+      right: 16px;
+      bottom: 18px;
+    }
+
+    .hero-card {
+      position: relative;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 246, 233, 0.62), rgba(238, 218, 189, 0.26)),
+        rgba(255, 250, 243, 0.18);
+      border: 1px solid rgba(89, 56, 35, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: 12px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(123, 65, 53, 0.1), transparent 72%);
+      filter: blur(8px);
+    }
+
+    .fortune-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .fortune-title {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .fortune-copy {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 220px;
+    }
+
+    .fortune-badge {
+      width: 86px;
+      height: 86px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: rgba(124, 66, 53, 0.1);
+      border: 1px solid rgba(93, 60, 38, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .fortune-badge strong {
+      display: block;
+      font-size: 32px;
+      line-height: 1;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+    }
+
+    .fortune-badge span {
+      margin-top: 4px;
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stamps {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stamp {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255, 247, 236, 0.45);
+      border: 1px solid rgba(89, 56, 35, 0.14);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .calendar-card,
+    .panel,
+    .story-card {
+      position: relative;
+      margin: 14px 14px 0;
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(255, 248, 238, 0.42);
+      border: 1px solid rgba(86, 54, 34, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .calendar-head,
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(86, 54, 34, 0.14);
+      background: rgba(255, 246, 233, 0.62);
+      color: var(--wine);
+      font-size: 16px;
+    }
+
+    .month-label {
+      font-size: 20px;
+    }
+
+    .weekdays,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .weekdays {
+      margin-bottom: 10px;
+    }
+
+    .weekdays span {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .day {
+      position: relative;
+      min-height: 58px;
+      border-radius: 18px;
+      padding: 7px 4px 4px;
+      border: 1px solid transparent;
+      background: rgba(255, 249, 240, 0.5);
+      text-align: center;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+      cursor: pointer;
+    }
+
+    .day:hover {
+      transform: translateY(-1px);
+    }
+
+    .day.empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .day-number {
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      font-size: 18px;
+    }
+
+    .day-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .day-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      position: absolute;
+      right: 8px;
+      top: 8px;
+    }
+
+    .level-good .day-dot {
+      background: var(--good);
+      box-shadow: 0 0 0 4px rgba(110, 125, 93, 0.14);
+    }
+
+    .level-mid .day-dot {
+      background: var(--mid);
+      box-shadow: 0 0 0 4px rgba(194, 136, 66, 0.14);
+    }
+
+    .level-bad .day-dot {
+      background: var(--bad);
+      box-shadow: 0 0 0 4px rgba(128, 71, 58, 0.14);
+    }
+
+    .day.active {
+      border-color: rgba(124, 66, 53, 0.42);
+      background:
+        linear-gradient(180deg, rgba(126, 74, 60, 0.16), rgba(255, 248, 238, 0.72));
+      box-shadow: 0 10px 20px rgba(68, 41, 25, 0.12);
+    }
+
+    .day.today::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 6px;
+      width: 16px;
+      height: 2px;
+      transform: translateX(-50%);
+      background: rgba(123, 65, 53, 0.8);
+      border-radius: 999px;
+    }
+
+    .oracle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mini-card {
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(255, 247, 236, 0.44);
+      border: 1px solid rgba(86, 54, 34, 0.12);
+    }
+
+    .mini-card h4 {
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--wine);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mini-card p,
+    .story-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 22px;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      margin-bottom: 4px;
+    }
+
+    .good-bad {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .list-card {
+      padding: 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(86, 54, 34, 0.12);
+      background: rgba(255, 247, 236, 0.44);
+    }
+
+    .list-card h4 {
+      margin-bottom: 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .list-card.good h4 {
+      color: var(--moss);
+    }
+
+    .list-card.bad h4 {
+      color: var(--wine);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(255, 250, 244, 0.58);
+      border: 1px solid rgba(86, 54, 34, 0.1);
+    }
+
+    .story-card {
+      margin-bottom: 90px;
+    }
+
+    .story-title {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .story-quote {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid rgba(123, 65, 53, 0.52);
+      background: rgba(255, 245, 230, 0.28);
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .tabbar {
+      position: sticky;
+      bottom: 10px;
+      margin: 0 14px 10px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      border-radius: 24px;
+      background: rgba(74, 46, 32, 0.9);
+      box-shadow: 0 16px 30px rgba(31, 19, 13, 0.24);
+      backdrop-filter: blur(12px);
+    }
+
+    .tab {
+      border-radius: 18px;
+      padding: 10px 4px;
+      text-align: center;
+      color: rgba(255, 238, 215, 0.74);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tab.active {
+      background: rgba(255, 243, 221, 0.14);
+      color: #fff2dd;
+    }
+
+    .tab strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+      font-weight: 400;
+    }
+
+    @media (min-width: 431px) {
+      .app {
+        padding-top: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <span>Mirror Lake Oracle</span>
+      <span>Mini App Demo</span>
+    </div>
+
+    <main class="screen">
+      <header class="header">
+        <div class="header-row">
+          <div>
+            <span class="eyebrow">镜湖历 · 日运签</span>
+            <h1>翻开日历<br>看今日运势</h1>
+            <p class="subcopy">首页以日期为入口。每一天都有独立的签语、宜忌、幸运物和情绪色阶，适合做“每日打开一次”的算命小程序。</p>
+          </div>
+          <div class="moon" aria-hidden="true"></div>
+        </div>
+
+        <section class="hero-card">
+          <div class="fortune-row">
+            <div>
+              <h2 class="fortune-title" id="heroTitle">今日偏吉，适合启程</h2>
+              <p class="fortune-copy" id="heroCopy">镜中水面平稳，说明今日适合做出明确决定，尤其是在合作、沟通与出行方面。</p>
+            </div>
+            <div class="fortune-badge">
+              <strong id="heroScore">86</strong>
+              <span>气运值</span>
+            </div>
+          </div>
+          <div class="stamps">
+            <span class="stamp" id="selectedDateLabel">03月13日 · 周五</span>
+            <span class="stamp" id="selectedLunarLabel">二月廿四 · 朔后微明</span>
+            <span class="stamp" id="selectedLevelLabel">运势等级：上吉</span>
+          </div>
+        </section>
+      </header>
+
+      <section class="calendar-card">
+        <div class="calendar-head">
+          <div>
+            <h2 class="month-label" id="monthLabel">2026年3月</h2>
+            <p class="subcopy">轻点某一天，切换当日签文与宜忌。圆点颜色代表整体运势强弱。</p>
+          </div>
+          <div class="calendar-nav">
+            <button class="nav-btn" id="prevMonthBtn" type="button" aria-label="上个月">‹</button>
+            <button class="nav-btn" id="nextMonthBtn" type="button" aria-label="下个月">›</button>
+          </div>
+        </div>
+        <div class="weekdays">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>当日解签</h2>
+            <p class="subcopy">用更像故事书的方式来写结果，而不是冰冷分数。</p>
+          </div>
+        </div>
+
+        <div class="oracle-grid">
+          <article class="mini-card">
+            <h4>命势</h4>
+            <strong id="destinyTitle">雾湖开镜</strong>
+            <p id="destinyCopy">局面虽未完全明朗，但已经露出方向。今天适合把犹豫中的计划推进一步。</p>
+          </article>
+          <article class="mini-card">
+            <h4>幸运物</h4>
+            <strong id="luckyItem">铜钥匙</strong>
+            <p id="luckyCopy">带一点旧物感的配饰，会帮助你在谈话里更稳、更有边界。</p>
+          </article>
+        </div>
+
+        <div class="good-bad">
+          <article class="list-card good">
+            <h4>宜</h4>
+            <div class="tag-list" id="goodList"></div>
+          </article>
+          <article class="list-card bad">
+            <h4>忌</h4>
+            <div class="tag-list" id="badList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="story-card">
+        <div class="section-head">
+          <div>
+            <h2 class="story-title">镜湖低语</h2>
+            <p class="subcopy">把每日运势写成一段像旧寓言的旁白，更接近你想要的沉浸感。</p>
+          </div>
+        </div>
+        <p id="storyCopy">当你站在镜湖岸边，看见的未必是答案，而是你今天最该面对的那件事。水面不乱，说明天意并不反对你往前一步。</p>
+        <div class="story-quote" id="storyQuote">“门会在你停止猜测、开始敲门的时候打开。”</div>
+      </section>
+
+      <nav class="tabbar" aria-label="底部导航">
+        <div class="tab active"><strong>历</strong>日历</div>
+        <div class="tab"><strong>签</strong>解签</div>
+        <div class="tab"><strong>梦</strong>梦册</div>
+        <div class="tab"><strong>我</strong>命簿</div>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    const calendarGrid = document.getElementById("calendarGrid");
+    const monthLabel = document.getElementById("monthLabel");
+    const prevMonthBtn = document.getElementById("prevMonthBtn");
+    const nextMonthBtn = document.getElementById("nextMonthBtn");
+
+    const heroTitle = document.getElementById("heroTitle");
+    const heroCopy = document.getElementById("heroCopy");
+    const heroScore = document.getElementById("heroScore");
+    const selectedDateLabel = document.getElementById("selectedDateLabel");
+    const selectedLunarLabel = document.getElementById("selectedLunarLabel");
+    const selectedLevelLabel = document.getElementById("selectedLevelLabel");
+    const destinyTitle = document.getElementById("destinyTitle");
+    const destinyCopy = document.getElementById("destinyCopy");
+    const luckyItem = document.getElementById("luckyItem");
+    const luckyCopy = document.getElementById("luckyCopy");
+    const goodList = document.getElementById("goodList");
+    const badList = document.getElementById("badList");
+    const storyCopy = document.getElementById("storyCopy");
+    const storyQuote = document.getElementById("storyQuote");
+
+    const today = new Date(2026, 2, 13);
+    let currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    let selectedKey = "";
+
+    const weekdayMap = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+    const lunarNames = [
+      "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
+      "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
+      "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"
+    ];
+    const moonPhase = ["新月将临", "朔后微明", "弦光渐起", "月影半明", "盈潮渐满", "望前将盛", "满月将照", "月华回落"];
+
+    const titles = {
+      good: ["今日偏吉，适合启程", "门缝见光，宜主动推进", "气流顺行，宜开口争取", "旧局松动，今日可破题"],
+      mid: ["风平浪静，宜稳中求进", "局势未明，先观察再行动", "平运之日，重秩序胜过冒进", "镜面微晃，适合收心整顿"],
+      bad: ["雾气偏重，今日宜收敛", "回音太多，先别急着决定", "暗潮轻涌，忌情绪化回应", "门未开全，耐心比速度更重要"]
+    };
+
+    const copies = {
+      good: [
+        "镜中水面平稳，说明今日适合做出明确决定，尤其是在合作、沟通与出行方面。",
+        "今天的运势像一把已经转动半圈的钥匙，你只差再往前一点点。",
+        "如果你近期在等一个信号，今日更适合主动制造信号，而不是继续等待。 "
+      ],
+      mid: [
+        "今天不算大起大落，但很适合整理线索、修正计划、把内部秩序先立住。",
+        "运势偏平，意味着你靠方法能赢，而不是靠突然降临的好运。",
+        "镜湖没有给出强烈方向，这反而提醒你要回到自己的判断。 "
+      ],
+      bad: [
+        "水面起雾，意味着外界信息容易失真。今天更适合延迟判断，避免冲动承诺。",
+        "这不是坏日子，而是提醒你收回分散的注意力，先顾好最重要的一处缺口。",
+        "若你感觉事情卡顿，不必硬推。先绕开锋芒，明后日会更好发力。 "
+      ]
+    };
+
+    const destinies = [
+      ["雾湖开镜", "局面虽未完全明朗，但已经露出方向。今天适合把犹豫中的计划推进一步。"],
+      ["沉钟回声", "你需要听见自己真正想做的事，而不是别人期待你做什么。"],
+      ["纸舟渡夜", "外部环境不算友善，但你仍有一条足够安全的细路可以前行。"],
+      ["铜门半启", "重要机会不会一开始就完全敞开，先靠近、先试探，才会看见后续。"],
+      ["倒影成路", "答案可能不在远方，而在你已经反复看过却迟迟未定的那个选项里。"]
+    ];
+
+    const luckyItems = [
+      ["铜钥匙", "带一点旧物感的配饰，会帮助你在谈话里更稳、更有边界。"],
+      ["绿绒布", "深绿系小物有助于你缓和急躁，让判断慢下来。"],
+      ["旧邮票", "今天适合保留纪念物或手写内容，它会帮你聚焦真正重要的事。"],
+      ["怀表", "和时间有关的旧物象征节奏感，提醒你别被别人催着走。"],
+      ["黑伞", "并非防雨，而是提示你今日需要一点心理上的遮蔽与距离。"]
+    ];
+
+    const goodPool = ["求签", "会面", "定计划", "换头像", "写方案", "独处", "清理旧物", "轻出行", "学新东西"];
+    const badPool = ["硬表白", "冲动消费", "深夜决定", "翻旧账", "替人背锅", "过度社交", "仓促辞职", "冷战", "赌运"];
+    const stories = [
+      "当你站在镜湖岸边，看见的未必是答案，而是你今天最该面对的那件事。水面不乱，说明天意并不反对你往前一步。",
+      "老屋里的钟声没有催你，它只是提醒你，真正属于你的事，拖久了也还是会回来敲门。",
+      "如果今天有旧念头再度浮起，不要急着压下去。它反复出现，往往因为那就是你该处理的关口。",
+      "看似偶然的相遇、多出来的一句话、一个迟来的通知，都可能是今天命运递来的纸条。"
+    ];
+    const quotes = [
+      "“门会在你停止猜测、开始敲门的时候打开。”",
+      "“所有延迟，都在迫使你看清真正想要什么。”",
+      "“不是每一条路都要立刻走通，有些路先看见就够了。”",
+      "“湖面只映出你愿意承认的那部分心事。”"
+    ];
+
+    function pad(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function buildKey(year, month, day) {
+      return `${year}-${pad(month + 1)}-${pad(day)}`;
+    }
+
+    function hashValue(text) {
+      let hash = 0;
+      for (let i = 0; i < text.length; i += 1) {
+        hash = (hash * 33 + text.charCodeAt(i)) >>> 0;
+      }
+      return hash;
+    }
+
+    function levelFromScore(score) {
+      if (score >= 80) return "good";
+      if (score >= 66) return "mid";
+      return "bad";
+    }
+
+    function pick(pool, seed, offset) {
+      return pool[(seed + offset) % pool.length];
+    }
+
+    function buildDayFortune(date) {
+      const key = buildKey(date.getFullYear(), date.getMonth(), date.getDate());
+      const seed = hashValue(key);
+      const score = 58 + (seed % 36);
+      const level = levelFromScore(score);
+      const lunarIndex = (date.getDate() + seed) % lunarNames.length;
+      const phaseIndex = (Math.floor(date.getDate() / 4) + seed) % moonPhase.length;
+      const destiny = pick(destinies, seed, 2);
+      const lucky = pick(luckyItems, seed, 5);
+
+      const good = [
+        pick(goodPool, seed, 1),
+        pick(goodPool, seed, 3),
+        pick(goodPool, seed, 5)
+      ];
+      const bad = [
+        pick(badPool, seed, 2),
+        pick(badPool, seed, 4),
+        pick(badPool, seed, 6)
+      ];
+
+      return {
+        key,
+        score,
+        level,
+        title: pick(titles[level], seed, 0),
+        copy: pick(copies[level], seed, 1).trim(),
+        dateLabel: `${pad(date.getMonth() + 1)}月${pad(date.getDate())}日 · ${weekdayMap[date.getDay()]}`,
+        lunarLabel: `二月${lunarNames[lunarIndex]} · ${moonPhase[phaseIndex]}`,
+        levelLabel: level === "good" ? "运势等级：上吉" : level === "mid" ? "运势等级：平稳" : "运势等级：收敛",
+        destinyTitle: destiny[0],
+        destinyCopy: destiny[1],
+        luckyItem: lucky[0],
+        luckyCopy: lucky[1],
+        good,
+        bad,
+        story: pick(stories, seed, 3),
+        quote: pick(quotes, seed, 4)
+      };
+    }
+
+    function renderTags(target, items) {
+      target.innerHTML = items.map((item) => `<span class="tag">${item}</span>`).join("");
+    }
+
+    function renderDetail(fortune) {
+      heroTitle.textContent = fortune.title;
+      heroCopy.textContent = fortune.copy;
+      heroScore.textContent = fortune.score;
+      selectedDateLabel.textContent = fortune.dateLabel;
+      selectedLunarLabel.textContent = fortune.lunarLabel;
+      selectedLevelLabel.textContent = fortune.levelLabel;
+      destinyTitle.textContent = fortune.destinyTitle;
+      destinyCopy.textContent = fortune.destinyCopy;
+      luckyItem.textContent = fortune.luckyItem;
+      luckyCopy.textContent = fortune.luckyCopy;
+      storyCopy.textContent = fortune.story;
+      storyQuote.textContent = fortune.quote;
+      renderTags(goodList, fortune.good);
+      renderTags(badList, fortune.bad);
+    }
+
+    function renderCalendar() {
+      const year = currentMonth.getFullYear();
+      const month = currentMonth.getMonth();
+      const firstDay = new Date(year, month, 1);
+      const firstWeekday = firstDay.getDay();
+      const lastDate = new Date(year, month + 1, 0).getDate();
+
+      monthLabel.textContent = `${year}年${month + 1}月`;
+      calendarGrid.innerHTML = "";
+
+      for (let i = 0; i < firstWeekday; i += 1) {
+        const empty = document.createElement("button");
+        empty.className = "day empty";
+        empty.type = "button";
+        calendarGrid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= lastDate; day += 1) {
+        const date = new Date(year, month, day);
+        const fortune = buildDayFortune(date);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `day level-${fortune.level}`;
+        button.dataset.key = fortune.key;
+
+        if (fortune.key === selectedKey) {
+          button.classList.add("active");
+        }
+
+        if (fortune.key === buildKey(today.getFullYear(), today.getMonth(), today.getDate())) {
+          button.classList.add("today");
+        }
+
+        const brief = fortune.level === "good" ? "吉" : fortune.level === "mid" ? "平" : "收";
+        button.innerHTML = `
+          <span class="day-dot"></span>
+          <span class="day-number">${day}</span>
+          <span class="day-note">${brief}</span>
+        `;
+
+        button.addEventListener("click", () => {
+          selectedKey = fortune.key;
+          renderDetail(fortune);
+          renderCalendar();
+        });
+
+        calendarGrid.appendChild(button);
+      }
+    }
+
+    function syncMonthWithSelection() {
+      const [yearText, monthText] = selectedKey.split("-").map(Number);
+      currentMonth = new Date(yearText, monthText - 1, 1);
+    }
+
+    prevMonthBtn.addEventListener("click", () => {
+      currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1);
+      if (currentMonth.getFullYear() !== Number(selectedKey.slice(0, 4)) || currentMonth.getMonth() + 1 !== Number(selectedKey.slice(5, 7))) {
+        selectedKey = buildKey(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+        renderDetail(buildDayFortune(new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1)));
+      }
+      renderCalendar();
+    });
+
+    nextMonthBtn.addEventListener("click", () => {
+      currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1);
+      if (currentMonth.getFullYear() !== Number(selectedKey.slice(0, 4)) || currentMonth.getMonth() + 1 !== Number(selectedKey.slice(5, 7))) {
+        selectedKey = buildKey(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+        renderDetail(buildDayFortune(new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1)));
+      }
+      renderCalendar();
+    });
+
+    selectedKey = buildKey(today.getFullYear(), today.getMonth(), today.getDate());
+    syncMonthWithSelection();
+    renderDetail(buildDayFortune(today));
+    renderCalendar();
+  </script>
+</body>
+</html>

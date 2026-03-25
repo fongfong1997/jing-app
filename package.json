@@ -1,0 +1,23 @@
+{
+  "name": "mirror-lake-fortune",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "dev:ai": "node server/index.js",
+    "check:server": "node -c server/index.js",
+    "check:life": "node -c pages/life/life.js",
+    "check:index": "node -c pages/index/index.js",
+    "check:profile": "node -c pages/profile/profile.js",
+    "check:poster": "node -c pages/poster/poster.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@google/stitch-sdk": "^0.0.3",
+    "geo-tz": "^8.1.6",
+    "lunar-javascript": "^1.7.7",
+    "luxon": "^3.7.2",
+    "postgres": "^3.4.8"
+  }
+}

@@ -1,0 +1,23 @@
+.DS_Store
+node_modules/
+npm-debug.log*
+
+# Local env
+server/.env
+.env
+
+# Local database artifacts
+server/*.db
+server/*.db-shm
+server/*.db-wal
+
+# Xcode user and derived files
+ios/.DS_Store
+ios/MirrorLakeBook.xcodeproj/project.xcworkspace/xcuserdata/
+ios/MirrorLakeBook.xcodeproj/xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# macOS and editor noise
+.idea/
+.vscode/

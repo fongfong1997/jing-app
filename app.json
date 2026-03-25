@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/market/market",
+    "pages/chart/chart",
+    "pages/life/life",
+    "pages/profile/profile",
+    "pages/poster/poster"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#6a4a3d",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,155 @@
+<view class="app">
+  <view class="topbar">
+    <view class="topbar-brand">镜湖命书</view>
+    <view class="topbar-action" bindtap="goProfilePage">个人中心</view>
+  </view>
+
+  <view class="screen">
+    <view class="screen-texture"></view>
+
+    <view class="header">
+      <view class="header-ornament orbit-left"></view>
+      <view class="header-ornament orbit-right"></view>
+      <view class="eyebrow">命盘 · 核心底盘</view>
+      <view class="title serif">{{owner.name}} · 个人命盘</view>
+      <view class="subcopy">{{owner.gender}} · {{owner.birthdate}} · {{owner.birthtime}} · {{owner.city}}</view>
+
+      <view class="hero-shell">
+        <view class="hero-seal serif">{{owner.initial}}</view>
+        <view class="hero-copy">
+          <view class="hero-title serif">命主底盘已建立</view>
+          <view class="hero-note">已联动吉历、大盘与个人当日提示，后续可替换为真实排盘计算结果。</view>
+        </view>
+        <view class="hero-mini">
+          <view class="hero-mini-label">今日分</view>
+          <view class="hero-mini-value serif">{{todayReading.score}}</view>
+        </view>
+      </view>
+
+      <view class="core-tags">
+        <view wx:for="{{coreTags}}" wx:key="*this" class="tag">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">四柱排盘</view>
+          <view class="subcopy">命主核心骨架，给吉历和个人运势提供基础底盘。</view>
+        </view>
+        <view class="ghost-action" bindtap="goLifePage">编辑命主</view>
+      </view>
+
+      <view class="pillars">
+        <view wx:for="{{pillars}}" wx:key="label" class="pillar-card">
+          <view class="pillar-label">{{item.label}}</view>
+          <view class="pillar-main serif">{{item.stem}}{{item.branch}}</view>
+          <view class="pillar-god">{{item.tenGod}}</view>
+          <view class="pillar-hidden">藏干：{{item.hidden}}</view>
+          <view class="pillar-line"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">五行分布</view>
+          <view class="subcopy">原型阶段用条形图表达五行强弱，后续可接真实排盘计算。</view>
+        </view>
+      </view>
+
+      <view class="element-list">
+        <view wx:for="{{elements}}" wx:key="label" class="element-row">
+          <view class="element-label">{{item.label}}</view>
+          <view class="element-bar">
+            <view class="element-fill element-{{item.tone}}" style="width: {{item.bar}}"></view>
+          </view>
+          <view class="element-value">{{item.percent}}%</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">命理摘要</view>
+          <view class="subcopy">把排盘结果翻译成用户能看懂的核心判断。</view>
+        </view>
+      </view>
+
+      <view class="insight-grid">
+        <view class="insight-card">
+          <view class="insight-label">日主</view>
+          <view class="insight-title serif">戊土</view>
+          <view class="insight-copy">偏厚、偏稳、耐压性强，但也容易因为火土重而显得紧和燥。</view>
+        </view>
+        <view class="insight-card">
+          <view class="insight-label">喜用</view>
+          <view class="insight-title serif">先水后木</view>
+          <view class="insight-copy">更需要润燥、调节节奏，再谈疏土与推进，不宜再加重火土。</view>
+        </view>
+        <view class="insight-card">
+          <view class="insight-label">事业</view>
+          <view class="insight-title serif">靠专业成势</view>
+          <view class="insight-copy">适合依靠判断力、表达力、执行力和长期积累做出区分度。</view>
+        </view>
+        <view class="insight-card">
+          <view class="insight-label">情感</view>
+          <view class="insight-title serif">先难后稳</view>
+          <view class="insight-copy">关系里标准高、边界感强，更适合在成熟阶段进入稳定关系。</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">当前运势主线</view>
+          <view class="subcopy">用于承接大运、流年和阶段主题。</view>
+        </view>
+      </view>
+
+      <view class="luck-card">
+        <view class="luck-title serif">{{currentLuck.title}}</view>
+        <view class="luck-copy">{{currentLuck.summary}}</view>
+        <view class="luck-note">{{currentLuck.decade}}</view>
+        <view class="luck-note">{{currentLuck.year}}</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{todayReading}}">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">命主今日运势</view>
+          <view class="subcopy">命盘页也能直接看到结合命主八字后的当日提示。</view>
+        </view>
+        <view class="score-badge serif">{{todayReading.score}}</view>
+      </view>
+
+      <view class="detail-copy">{{todayReading.headline}}</view>
+      <view class="detail-copy">{{todayReading.summary}}</view>
+      <view class="detail-grid">
+        <view class="detail-box">
+          <view class="detail-label">幸运色</view>
+          <view class="detail-value">{{todayReading.luckyColor}}</view>
+        </view>
+        <view class="detail-box">
+          <view class="detail-label">方位</view>
+          <view class="detail-value">{{todayReading.luckyDirection}}</view>
+        </view>
+        <view class="detail-box">
+          <view class="detail-label">时机</view>
+          <view class="detail-value">{{todayReading.luckyTime}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tabbar">
+      <view class="tab" bindtap="goCalendarPage"><text class="tab-icon">历</text><text>吉历</text></view>
+      <view class="tab" bindtap="goMarketPage"><text class="tab-icon">盘</text><text>大盘</text></view>
+      <view class="tab active"><text class="tab-icon">命</text><text>命盘</text></view>
+      <view class="tab" bindtap="goProfilePage"><text class="tab-icon">我</text><text>我的</text></view>
+    </view>
+  </view>
+</view>

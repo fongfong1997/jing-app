@@ -1,0 +1,147 @@
+<view class="app">
+  <view class="topbar">
+    <view class="topbar-brand">镜湖命书</view>
+    <view class="topbar-action passive">个人中心</view>
+  </view>
+
+  <view class="screen">
+    <view class="screen-texture"></view>
+
+    <view class="header">
+      <view class="header-ornament orbit-left"></view>
+      <view class="header-ornament orbit-right"></view>
+      <view class="header-row">
+        <view class="eyebrow">我的 · 个人中心</view>
+        <view class="header-link" bindtap="goCalendarPage">返回吉历</view>
+      </view>
+      <view class="title serif">个人中心</view>
+      <view class="subcopy">这里汇总账号、命主资料、提醒、历史命盘和高级权益，承接长期使用和个性化配置。</view>
+
+      <view class="profile-hero">
+        <view class="profile-seal serif">{{profileInitial}}</view>
+        <view class="profile-copy">
+          <view class="profile-title serif">{{nickname || '默认命主'}}</view>
+          <view class="profile-note">{{city || '未设置城市'}} · {{user && user.premium ? '高级版已解锁' : '基础版用户'}}</view>
+        </view>
+        <view class="profile-pill {{user && user.premium ? 'on' : ''}}">
+          {{user && user.premium ? 'PRO' : 'FREE'}}
+        </view>
+      </view>
+
+      <view class="quick-stats">
+        <view class="quick-card">
+          <view class="quick-label">历史命盘</view>
+          <view class="quick-value serif">{{records.length}}</view>
+        </view>
+        <view class="quick-card">
+          <view class="quick-label">提醒项目</view>
+          <view class="quick-value serif">{{subscriptions.length}}</view>
+        </view>
+        <view class="quick-card">
+          <view class="quick-label">状态</view>
+          <view class="quick-value serif">{{user && user.premium ? '高' : '基'}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title serif">账号状态</view>
+      <view class="profile-grid">
+        <view class="field">
+          <view class="field-label">昵称</view>
+          <input class="field-input" value="{{nickname}}" bindinput="onNicknameInput" />
+        </view>
+        <view class="field">
+          <view class="field-label">城市</view>
+          <input class="field-input" value="{{city}}" bindinput="onCityInput" />
+        </view>
+      </view>
+      <view class="status-card">
+        <view class="status-row">
+          <text>账号标识</text>
+          <text>{{user ? user.openidMasked : '--'}}</text>
+        </view>
+        <view class="status-row">
+          <text>高级权限</text>
+          <text>{{user && user.premium ? '已解锁' : '未解锁'}}</text>
+        </view>
+        <view class="status-row" wx:if="{{user && user.premiumUntil}}">
+          <text>有效期</text>
+          <text>{{user.premiumUntil}}</text>
+        </view>
+      </view>
+      <view class="actions">
+        <view class="action primary" bindtap="saveProfile">{{saving ? '保存中...' : '保存资料'}}</view>
+        <view class="action secondary" bindtap="goChartPage">查看命盘</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view class="section-title serif">偏好设置</view>
+        <view class="header-link" bindtap="showComingSoon">更多设置</view>
+      </view>
+      <view class="feature-list">
+        <view class="feature-item">1. 默认命主：{{nickname || '未设置'}}</view>
+        <view class="feature-item">2. 日历提醒：默认 08:30 推送每日吉历</view>
+        <view class="feature-item">3. 主题风格：当前为东方纸感原型</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view class="section-title serif">每日提醒</view>
+        <view class="header-link" bindtap="subscribeDaily">开启订阅</view>
+      </view>
+      <view class="subcopy">通过 `wx.requestSubscribeMessage` 获取用户授权，服务端保存模板与提醒时间。</view>
+      <view class="subscription-list">
+        <view wx:if="{{!subscriptions.length}}" class="empty-card">还没有提醒记录，先配置模板 ID 再订阅。</view>
+        <view wx:for="{{subscriptions}}" wx:key="template_id" class="subscription-card">
+          <view class="subscription-title">{{item.template_id}}</view>
+          <view class="subscription-copy">提醒时间 {{item.remind_time}} · 更新时间 {{item.updated_at}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view class="section-title serif">历史命盘</view>
+        <view class="header-link" bindtap="goLifePage">新增解读</view>
+      </view>
+      <view class="records">
+        <view wx:if="{{!records.length}}" class="empty-card">还没有历史命盘。去人生运势页生成一次 AI 解读后，这里会自动沉淀。</view>
+        <view wx:for="{{records}}" wx:key="id" class="record-card">
+          <view class="record-head">
+            <view class="record-title serif">{{item.headline}}</view>
+            <view class="record-date">{{item.created_at}}</view>
+          </view>
+          <view class="record-copy">{{item.overview}}</view>
+          <view class="record-tags">
+            <text class="tag">{{item.focus}}</text>
+            <text class="tag">{{item.selected_date || '未指定日历日期'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card premium-card {{user && user.premium ? 'premium-on' : ''}}">
+      <view class="section-head">
+        <view class="section-title serif">高级版</view>
+        <view class="header-link" bindtap="unlockPremium">{{user && user.premium ? '已解锁' : '立即开通'}}</view>
+      </view>
+      <view class="subcopy">支付链路预留给小程序支付。开发环境没有商户参数时，会走演示态解锁，方便前后端联调。</view>
+      <view class="feature-list">
+        <view class="feature-item">1. 历史命盘与会员状态走 SQLite 存储。</view>
+        <view class="feature-item">2. 正式环境下由服务端创建订单，再调起 `wx.requestPayment`。</view>
+        <view class="feature-item">3. 后续可在这里扩展续费、退款和权益页。</view>
+      </view>
+    </view>
+
+    <view class="tabbar">
+      <view class="tab" bindtap="goCalendarPage"><text class="tab-icon">历</text><text>吉历</text></view>
+      <view class="tab" bindtap="goMarketPage"><text class="tab-icon">盘</text><text>大盘</text></view>
+      <view class="tab" bindtap="goChartPage"><text class="tab-icon">命</text><text>命盘</text></view>
+      <view class="tab active"><text class="tab-icon">我</text><text>我的</text></view>
+    </view>
+  </view>
+</view>

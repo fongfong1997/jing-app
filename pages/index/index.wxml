@@ -1,0 +1,282 @@
+<view class="app">
+  <view class="topbar">
+    <view class="topbar-brand">镜湖命书</view>
+    <view class="topbar-action" bindtap="goProfilePage">{{user ? user.nickname : '个人中心'}}</view>
+  </view>
+
+  <view class="screen">
+    <view class="screen-texture"></view>
+
+    <view class="header">
+      <view class="header-row">
+        <view class="header-ornament orbit-left"></view>
+        <view class="header-ornament orbit-right"></view>
+        <view class="header-copy">
+          <view class="eyebrow">镜湖历 · 每日运势</view>
+          <view class="title serif">翻开日历</view>
+          <view class="title serif title-second">看今日运势</view>
+          <view class="subcopy">先看通用吉历，再结合命主命盘生成今日个人运势，适合作为整个应用的高频入口。</view>
+        </view>
+        <view class="moon"></view>
+      </view>
+
+      <view class="hero-band">
+        <view class="hero-stat">
+          <view class="hero-label">今日总势</view>
+          <view class="hero-value serif">{{selectedFortune.score}}</view>
+        </view>
+        <view class="hero-stat">
+          <view class="hero-label">命主模式</view>
+          <view class="hero-note">{{ownerProfile.name}} · 今日联动中</view>
+        </view>
+        <view class="hero-stat">
+          <view class="hero-label">当前节奏</view>
+          <view class="hero-note">{{selectedFortune.levelLabel}}</view>
+        </view>
+      </view>
+
+      <view class="hero-card">
+        <view class="fortune-row">
+          <view class="fortune-copy-wrap">
+            <view class="fortune-title serif">{{selectedFortune.title}}</view>
+            <view class="fortune-copy">{{selectedFortune.copy}}</view>
+          </view>
+          <view class="fortune-badge">
+            <text class="fortune-score serif">{{selectedFortune.score}}</text>
+            <text class="fortune-label">气运值</text>
+          </view>
+        </view>
+        <view class="stamps">
+          <view class="stamp">{{selectedFortune.dateLabel}}</view>
+          <view class="stamp">{{selectedFortune.lunarLabel}}</view>
+          <view class="stamp">{{selectedFortune.levelLabel}}</view>
+        </view>
+        <view class="cta-card" bindtap="goLifePage">
+          <view>
+            <view class="cta-title serif">AI 看个人人生运势</view>
+            <view class="cta-copy">输入姓名、生辰和你在意的问题，获取人生趋势、阶段建议与重点日期提示。</view>
+          </view>
+          <view class="cta-arrow">→</view>
+        </view>
+        <view class="hero-actions">
+          <button class="hero-btn" open-type="share">分享今日</button>
+          <button class="hero-btn ghost" bindtap="openPoster">生成海报</button>
+        </view>
+
+        <view class="owner-card" wx:if="{{personalFortune}}">
+          <view class="owner-head">
+            <view>
+              <view class="owner-title serif">{{ownerProfile.name}} · 今日命势</view>
+              <view class="owner-copy">{{personalFortune.headline}}</view>
+            </view>
+            <view class="owner-score serif">{{personalFortune.score}}</view>
+          </view>
+          <view class="owner-grid">
+            <view class="owner-box">
+              <view class="mini-label">幸运色</view>
+              <view class="mini-title serif">{{personalFortune.luckyColor}}</view>
+            </view>
+            <view class="owner-box">
+              <view class="mini-label">方位</view>
+              <view class="mini-title serif">{{personalFortune.luckyDirection}}</view>
+            </view>
+            <view class="owner-box">
+              <view class="mini-label">时机</view>
+              <view class="mini-title serif">{{personalFortune.luckyTime}}</view>
+            </view>
+          </view>
+          <view class="tag-list owner-tags">
+            <view wx:for="{{personalFortune.favorable}}" wx:key="*this" class="tag">{{item}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="calendar-card">
+      <view class="calendar-head">
+        <view class="calendar-title-group">
+          <view class="month-label serif">{{monthLabel}}</view>
+          <view class="subcopy">轻点某一天，切换当日签文与宜忌。圆点颜色代表整体运势强弱。</view>
+        </view>
+        <view class="calendar-nav">
+          <button class="nav-btn" bindtap="prevMonth">‹</button>
+          <button class="nav-btn" bindtap="nextMonth">›</button>
+        </view>
+      </view>
+
+      <view class="weekdays">
+        <text wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+      </view>
+
+      <view class="calendar-grid">
+        <view
+          wx:for="{{calendarDays}}"
+          wx:key="key"
+          class="day {{item.empty ? 'empty' : ''}} {{item.levelClass}} {{item.isActive ? 'active' : ''}} {{item.isToday ? 'today' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectDay"
+        >
+          <view wx:if="{{!item.empty}}" class="day-glow"></view>
+          <view wx:if="{{!item.empty}}" class="day-dot"></view>
+          <view wx:if="{{!item.empty}}" class="day-number serif">{{item.day}}</view>
+          <view wx:if="{{!item.empty}}" class="day-note">{{item.shortLabel}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="summary-card">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">本月运势摘要</view>
+          <view class="subcopy">首页不仅看单日，还给出整月的节奏提示。</view>
+        </view>
+      </view>
+      <view class="summary-grid">
+        <view class="summary-box">
+          <view class="summary-label">月均气运</view>
+          <view class="summary-score serif">{{monthSummary.averageScore}}</view>
+        </view>
+        <view class="summary-box">
+          <view class="summary-label">高运时窗</view>
+          <view class="summary-text">{{monthSummary.peakWindow}}</view>
+        </view>
+        <view class="summary-box">
+          <view class="summary-label">收势时窗</view>
+          <view class="summary-text">{{monthSummary.cautionWindow}}</view>
+        </view>
+      </view>
+      <view class="summary-story">{{monthSummary.theme}}</view>
+      <view class="good-bad slim">
+        <view class="list-card good">
+          <view class="list-title">宜发力日</view>
+          <view class="tag-list">
+            <view wx:for="{{monthSummary.bestDays}}" wx:key="*this" class="tag">{{item}}</view>
+          </view>
+        </view>
+        <view class="list-card bad">
+          <view class="list-title">宜收势日</view>
+          <view class="tag-list">
+            <view wx:for="{{monthSummary.cautionDays}}" wx:key="*this" class="tag">{{item}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel" wx:if="{{almanac}}">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">真农历 · 黄历</view>
+          <view class="subcopy">这一块由服务端历法库计算，不再是前端伪造农历标签。</view>
+        </view>
+      </view>
+      <view class="almanac-grid">
+        <view class="almanac-card">
+          <view class="mini-label">农历</view>
+          <view class="mini-title serif">{{almanac.lunarLabel}}</view>
+          <view class="mini-copy">{{almanac.ganzhi}}</view>
+        </view>
+        <view class="almanac-card">
+          <view class="mini-label">黄道</view>
+          <view class="mini-title serif">{{almanac.dayType}}</view>
+          <view class="mini-copy">冲 {{almanac.chong}} · 煞 {{almanac.sha}}</view>
+        </view>
+      </view>
+      <view class="good-bad">
+        <view class="list-card good">
+          <view class="list-title">宜</view>
+          <view class="tag-list">
+            <view wx:for="{{almanac.yi}}" wx:key="*this" class="tag">{{item}}</view>
+          </view>
+        </view>
+        <view class="list-card bad">
+          <view class="list-title">忌</view>
+          <view class="tag-list">
+            <view wx:for="{{almanac.ji}}" wx:key="*this" class="tag">{{item}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="almanac-foot">
+        <text>彭祖百忌：{{almanac.pengZu}}</text>
+        <text>吉神方位：{{almanac.gods.xi}} / {{almanac.gods.fu}} / {{almanac.gods.cai}}</text>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">七日运势日历</view>
+          <view class="subcopy">围绕当前选中日期，往后看七天节奏，适合做连续签到与提醒。</view>
+        </view>
+      </view>
+      <scroll-view class="trend-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+        <view class="trend-row">
+          <view wx:for="{{weekTrend}}" wx:key="key" class="trend-card {{item.level}}">
+            <view class="trend-weekday">{{item.weekday}}</view>
+            <view class="trend-date serif">{{item.label}}</view>
+            <view class="trend-score serif">{{item.score}}</view>
+            <view class="trend-title">{{item.title}}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="panel">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">当日解签</view>
+          <view class="subcopy">用更像故事书的方式来写结果，而不是冰冷分数。</view>
+        </view>
+      </view>
+
+      <view class="oracle-grid">
+        <view class="mini-card">
+          <view class="mini-label">命势</view>
+          <view class="mini-title serif">{{selectedFortune.destinyTitle}}</view>
+          <view class="mini-copy">{{selectedFortune.destinyCopy}}</view>
+        </view>
+        <view class="mini-card">
+          <view class="mini-label">幸运物</view>
+          <view class="mini-title serif">{{selectedFortune.luckyItem}}</view>
+          <view class="mini-copy">{{selectedFortune.luckyCopy}}</view>
+        </view>
+      </view>
+
+      <view class="good-bad">
+        <view class="list-card good">
+          <view class="list-title">宜</view>
+          <view class="tag-list">
+            <view wx:for="{{selectedFortune.good}}" wx:key="*this" class="tag">{{item}}</view>
+          </view>
+        </view>
+        <view class="list-card bad">
+          <view class="list-title">忌</view>
+          <view class="tag-list">
+            <view wx:for="{{selectedFortune.bad}}" wx:key="*this" class="tag">{{item}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="story-card">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">镜湖低语</view>
+          <view class="subcopy">每日运势写成一段旧寓言，让产品更像一个可沉浸浏览的世界。</view>
+        </view>
+      </view>
+      <view class="story-copy">{{selectedFortune.story}}</view>
+      <view class="story-quote serif">{{selectedFortune.quote}}</view>
+      <view class="story-footer">
+        <view class="story-line"></view>
+        <text>镜湖提醒：今日适合顺势整理，再决定下一步要不要主动推进。</text>
+      </view>
+    </view>
+
+    <view class="tabbar">
+      <view class="tab active"><text class="tab-icon">历</text><text>吉历</text></view>
+      <view class="tab" bindtap="goMarketPage"><text class="tab-icon">盘</text><text>大盘</text></view>
+      <view class="tab" bindtap="goChartPage"><text class="tab-icon">命</text><text>命盘</text></view>
+      <view class="tab" bindtap="goProfilePage"><text class="tab-icon">我</text><text>我的</text></view>
+    </view>
+  </view>
+</view>

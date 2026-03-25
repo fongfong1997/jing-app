@@ -1,0 +1,309 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00000000000000000000101 /* MirrorLakeBookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000201 /* MirrorLakeBookApp.swift */; };
+		A00000000000000000000102 /* FortuneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000202 /* FortuneStore.swift */; };
+		A00000000000000000000103 /* SharedViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000203 /* SharedViews.swift */; };
+		A00000000000000000000104 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000204 /* RootTabView.swift */; };
+		A00000000000000000000105 /* GoodCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000205 /* GoodCalendarView.swift */; };
+		A00000000000000000000106 /* MarketBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000206 /* MarketBoardView.swift */; };
+		A00000000000000000000107 /* BirthChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000207 /* BirthChartView.swift */; };
+		A00000000000000000000108 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000208 /* ProfileView.swift */; };
+		A00000000000000000000109 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000210 /* APIClient.swift */; };
+		A00000000000000000000110 /* LifeAgentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000211 /* LifeAgentView.swift */; };
+		A00000000000000000000111 /* OwnerManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000212 /* OwnerManagementView.swift */; };
+		A00000000000000000000112 /* ChinaRegionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000213 /* ChinaRegionData.swift */; };
+		A00000000000000000000113 /* Resources/ChinaPCA.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000214 /* Resources/ChinaPCA.json */; };
+		A00000000000000000000114 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000215 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A00000000000000000000201 /* MirrorLakeBookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorLakeBookApp.swift; sourceTree = "<group>"; };
+		A00000000000000000000202 /* FortuneStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FortuneStore.swift; sourceTree = "<group>"; };
+		A00000000000000000000203 /* SharedViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedViews.swift; sourceTree = "<group>"; };
+		A00000000000000000000204 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		A00000000000000000000205 /* GoodCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoodCalendarView.swift; sourceTree = "<group>"; };
+		A00000000000000000000206 /* MarketBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketBoardView.swift; sourceTree = "<group>"; };
+		A00000000000000000000207 /* BirthChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthChartView.swift; sourceTree = "<group>"; };
+		A00000000000000000000208 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		A00000000000000000000209 /* MirrorLakeBook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MirrorLakeBook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000210 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		A00000000000000000000211 /* LifeAgentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeAgentView.swift; sourceTree = "<group>"; };
+		A00000000000000000000212 /* OwnerManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnerManagementView.swift; sourceTree = "<group>"; };
+		A00000000000000000000213 /* ChinaRegionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinaRegionData.swift; sourceTree = "<group>"; };
+		A00000000000000000000214 /* Resources/ChinaPCA.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Resources/ChinaPCA.json; sourceTree = "<group>"; };
+		A00000000000000000000215 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000401 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000402 /* MirrorLakeBook */,
+				A00000000000000000000403 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000402 /* MirrorLakeBook */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000201 /* MirrorLakeBookApp.swift */,
+				A00000000000000000000202 /* FortuneStore.swift */,
+				A00000000000000000000203 /* SharedViews.swift */,
+				A00000000000000000000204 /* RootTabView.swift */,
+				A00000000000000000000205 /* GoodCalendarView.swift */,
+				A00000000000000000000206 /* MarketBoardView.swift */,
+				A00000000000000000000207 /* BirthChartView.swift */,
+				A00000000000000000000208 /* ProfileView.swift */,
+				A00000000000000000000210 /* APIClient.swift */,
+				A00000000000000000000211 /* LifeAgentView.swift */,
+				A00000000000000000000212 /* OwnerManagementView.swift */,
+				A00000000000000000000213 /* ChinaRegionData.swift */,
+				A00000000000000000000215 /* Assets.xcassets */,
+				A00000000000000000000214 /* Resources/ChinaPCA.json */,
+			);
+			path = MirrorLakeBook;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000403 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000209 /* MirrorLakeBook.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000501 /* MirrorLakeBook */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000802 /* Build configuration list for PBXNativeTarget "MirrorLakeBook" */;
+			buildPhases = (
+				A00000000000000000000302 /* Sources */,
+				A00000000000000000000301 /* Frameworks */,
+				A00000000000000000000303 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MirrorLakeBook;
+			productName = MirrorLakeBook;
+			productReference = A00000000000000000000209 /* MirrorLakeBook.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000601 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A00000000000000000000501 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A00000000000000000000801 /* Build configuration list for PBXProject "MirrorLakeBook" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A00000000000000000000401;
+			productRefGroup = A00000000000000000000403 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000501 /* MirrorLakeBook */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A00000000000000000000303 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000114 /* Assets.xcassets in Resources */,
+				A00000000000000000000113 /* Resources/ChinaPCA.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000302 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000107 /* BirthChartView.swift in Sources */,
+				A00000000000000000000108 /* ProfileView.swift in Sources */,
+				A00000000000000000000105 /* GoodCalendarView.swift in Sources */,
+				A00000000000000000000101 /* MirrorLakeBookApp.swift in Sources */,
+				A00000000000000000000104 /* RootTabView.swift in Sources */,
+				A00000000000000000000106 /* MarketBoardView.swift in Sources */,
+				A00000000000000000000103 /* SharedViews.swift in Sources */,
+				A00000000000000000000102 /* FortuneStore.swift in Sources */,
+				A00000000000000000000109 /* APIClient.swift in Sources */,
+				A00000000000000000000110 /* LifeAgentView.swift in Sources */,
+				A00000000000000000000111 /* OwnerManagementView.swift in Sources */,
+				A00000000000000000000112 /* ChinaRegionData.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A00000000000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A00000000000000000000703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = R43SU9F74L;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_APIBaseURL = "http://127.0.0.1:8787";
+				INFOPLIST_KEY_CFBundleDisplayName = "镜";
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fff.MirrorLakeBook;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A00000000000000000000704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = R43SU9F74L;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_APIBaseURL = "https://api.your-domain.com";
+				INFOPLIST_KEY_CFBundleDisplayName = "镜";
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads = NO;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fff.MirrorLakeBook;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000801 /* Build configuration list for PBXProject "MirrorLakeBook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000701 /* Debug */,
+				A00000000000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000802 /* Build configuration list for PBXNativeTarget "MirrorLakeBook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000703 /* Debug */,
+				A00000000000000000000704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000601 /* Project object */;
+}

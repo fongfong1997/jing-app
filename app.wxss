@@ -1,0 +1,25 @@
+page {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(0, 122, 255, 0.1), transparent 28%),
+    radial-gradient(circle at 100% 10%, rgba(52, 199, 89, 0.08), transparent 24%),
+    linear-gradient(180deg, #eef4ff 0%, #f5f7fb 36%, #f2f2f7 100%);
+  color: #111827;
+  font-family: "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.serif {
+  font-family: "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* Spacing system
+ * page padding: 24 / 24 / 40
+ * section gap: 20
+ * card padding: 24
+ * hero/title block top: 36 / 28 / 20
+ * primary title: 56
+ * section title: 36
+ * body text: 24 / 1.7
+ * major button height: 80-84
+ * tab icon: 52
+ */

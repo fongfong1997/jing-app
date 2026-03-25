@@ -1,0 +1,32 @@
+<view class="app">
+  <view class="topbar">
+    <view class="topbar-brand">镜湖命书</view>
+    <view class="topbar-action" bindtap="goBack">返回</view>
+  </view>
+
+  <view class="screen">
+    <view class="screen-texture"></view>
+
+    <view class="header">
+      <view class="header-ornament orbit-left"></view>
+      <view class="header-ornament orbit-right"></view>
+      <view class="eyebrow">分享海报</view>
+      <view class="title serif">{{poster.title || '镜湖运势海报'}}</view>
+      <view class="subcopy">生成后可保存到相册，或直接通过右上角菜单转发页面。适合分享当日运势、人生解读和命盘摘要。</view>
+
+      <view class="poster-meta">
+        <view class="meta-chip">{{poster.subtitle || '镜湖命书'}}</view>
+        <view class="meta-chip">海报已就绪</view>
+      </view>
+    </view>
+
+    <view class="poster-frame">
+      <canvas class="poster-canvas" canvas-id="posterCanvas"></canvas>
+    </view>
+
+    <view class="actions">
+      <button class="action primary" bindtap="savePoster">保存海报</button>
+      <button class="action secondary" open-type="share">分享页面</button>
+    </view>
+  </view>
+</view>

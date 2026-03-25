@@ -1,0 +1,211 @@
+<view class="app">
+  <view class="topbar">
+    <view class="topbar-brand">镜湖命书</view>
+    <view class="topbar-action" bindtap="goProfilePage">{{user ? user.nickname : '个人中心'}}</view>
+  </view>
+
+  <view class="screen">
+    <view class="screen-texture"></view>
+
+    <view class="header">
+      <view class="header-ornament orbit-left"></view>
+      <view class="header-ornament orbit-right"></view>
+      <view class="header-row">
+        <view class="eyebrow">AI · 人生运势解读</view>
+        <view class="header-link" bindtap="goBackHome">返回吉历</view>
+      </view>
+      <view class="title serif">输入生辰与问题</view>
+      <view class="title serif title-second">生成你的命运长卷</view>
+      <view class="subcopy">这一页承接 AI 解读能力。小程序只负责请求与展示，真正的模型调用与密钥都放在你的服务端。</view>
+
+      <view class="hero-shell">
+        <view class="hero-seal serif">{{lifeInitial}}</view>
+        <view class="hero-copy">
+          <view class="hero-title serif">命主长卷已就位</view>
+          <view class="hero-note">{{selectedDate ? ('已联动吉历日期：' + selectedDate) : '填写命主信息后，可生成阶段建议、重点日期和幸运指针。'}}</view>
+        </view>
+        <view class="hero-mini">
+          <view class="hero-mini-label">AI 状态</view>
+          <view class="hero-mini-value serif">{{isLoading ? '推' : '启'}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-card">
+      <view class="field">
+        <view class="field-label">姓名</view>
+        <input class="field-input" value="{{name}}" placeholder="输入姓名" bindinput="onNameInput" />
+      </view>
+
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">出生日期</view>
+          <picker mode="date" value="{{birthdate}}" bindchange="onBirthdateChange">
+            <view class="picker-field">{{birthdate}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="field-label">出生时辰</view>
+          <picker mode="selector" range="{{birthtimeOptions}}" value="{{birthtimeIndex}}" bindchange="onBirthtimeChange">
+            <view class="picker-field">{{birthtimeOptions[birthtimeIndex]}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="field-row">
+        <view class="field">
+          <view class="field-label">性别</view>
+          <picker mode="selector" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+            <view class="picker-field">{{genderOptions[genderIndex]}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="field-label">当前城市</view>
+          <input class="field-input" value="{{city}}" placeholder="例如 上海" bindinput="onCityInput" />
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="field-label">重点方向</view>
+        <view class="chips">
+          <view
+            wx:for="{{focusOptions}}"
+            wx:key="key"
+            class="chip {{focus === item.key ? 'active' : ''}}"
+            data-focus="{{item.key}}"
+            bindtap="selectFocus"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="field-label">你现在最想问的问题</view>
+        <textarea class="field-textarea" maxlength="180" value="{{question}}" placeholder="例如：未来一年我应该如何调整事业方向？" bindinput="onQuestionInput"></textarea>
+      </view>
+
+      <view wx:if="{{selectedDate}}" class="date-note">已带入吉历日期：{{selectedDate}}</view>
+
+      <view class="actions">
+        <view class="action primary" bindtap="generateReading">{{isLoading ? '推演中...' : '开始 AI 解读'}}</view>
+        <view class="action secondary" bindtap="fillSample">填入示例</view>
+      </view>
+      <view class="actions secondary-row">
+        <button class="action ghost-btn" open-type="share">分享解读</button>
+        <button class="action ghost-btn" bindtap="openPoster">生成海报</button>
+      </view>
+      <view class="meta-note">{{aiMetaText}}</view>
+    </view>
+
+    <view class="result-card">
+      <view class="result-hero">
+        <view>
+          <view class="result-title serif">{{reading.headline}}</view>
+          <view class="result-copy">{{reading.overview}}</view>
+        </view>
+      </view>
+
+      <view class="focus-card">
+        <view class="focus-label">今日重点</view>
+        <view class="focus-copy">{{reading.dayEnergy}}</view>
+      </view>
+
+      <view class="section-head">
+        <view class="section-title serif">人生主线</view>
+      </view>
+      <view class="long-copy">{{reading.lifeTheme}}</view>
+
+      <view class="section-head">
+        <view class="section-title serif">四维命势</view>
+      </view>
+      <view class="dimension-grid">
+        <view wx:for="{{reading.dimensions}}" wx:key="label" class="dimension-card">
+          <view class="dimension-head">
+            <view class="dimension-label">{{item.label}}</view>
+            <view class="dimension-score serif">{{item.score}}</view>
+          </view>
+          <view class="dimension-copy">{{item.text}}</view>
+        </view>
+      </view>
+
+      <view class="section-head">
+        <view class="section-title serif">阶段建议</view>
+      </view>
+      <view class="phase-list">
+        <view wx:for="{{reading.stages}}" wx:key="period" class="phase-card">
+          <view class="phase-period">{{item.period}}</view>
+          <view class="phase-title serif">{{item.title}}</view>
+          <view class="phase-copy">{{item.advice}}</view>
+        </view>
+      </view>
+
+      <view class="section-head">
+        <view class="section-title serif">高级解锁</view>
+      </view>
+      <view class="premium-card {{premium ? 'premium-on' : ''}}">
+        <view class="premium-head">
+          <view>
+            <view class="result-title serif">{{premium ? '高级版已开启' : '解锁高级人生盘'}}</view>
+            <view class="result-copy">{{premium ? '高级用户可持续保存命盘、开启每日提醒，并预留后续更深层的八字/流年扩展。' : '通过支付解锁长期历史记录、提醒和更完整的高级解读入口。'}}</view>
+          </view>
+          <view class="premium-badge">{{premium ? 'PRO' : 'LOCK'}}</view>
+        </view>
+        <view class="action-list">
+          <view class="action-item">{{premium ? '1. 当前账号已具备高级权限。' : '1. 年卡解锁后可用于历史记录和高级功能权限控制。'}}</view>
+          <view class="action-item">{{premium ? '2. 你可以去个人中心查看历史命盘与提醒状态。' : '2. 正式环境会走微信支付小程序支付链路。'}}</view>
+        </view>
+        <view wx:if="{{!premium}}" class="premium-pay" bindtap="unlockPremium">{{premiumLoading ? '处理中...' : '199 元解锁年卡'}}</view>
+      </view>
+
+      <view class="section-head">
+        <view class="section-title serif">幸运指针</view>
+      </view>
+      <view class="lucky-grid">
+        <view class="lucky-card">
+          <view class="lucky-label">颜色</view>
+          <view class="lucky-value serif">{{reading.lucky.color}}</view>
+        </view>
+        <view class="lucky-card">
+          <view class="lucky-label">数字</view>
+          <view class="lucky-value serif">{{reading.lucky.number}}</view>
+        </view>
+        <view class="lucky-card">
+          <view class="lucky-label">方位</view>
+          <view class="lucky-value serif">{{reading.lucky.direction}}</view>
+        </view>
+        <view class="lucky-card">
+          <view class="lucky-label">时机</view>
+          <view class="lucky-value serif">{{reading.lucky.timing}}</view>
+        </view>
+      </view>
+
+      <view class="section-head">
+        <view class="section-title serif">运势日历提示</view>
+      </view>
+      <view class="hint-list">
+        <view wx:for="{{reading.calendarHints}}" wx:key="dateLabel" class="hint-card">
+          <view class="hint-date serif">{{item.dateLabel}}</view>
+          <view class="hint-level">{{item.level}}</view>
+          <view class="hint-copy">{{item.note}}</view>
+        </view>
+      </view>
+
+      <view class="section-head">
+        <view class="section-title serif">行动建议</view>
+      </view>
+      <view class="action-list">
+        <view wx:for="{{reading.actions}}" wx:key="*this" class="action-item">{{index + 1}}. {{item}}</view>
+      </view>
+
+      <view class="disclaimer">{{reading.disclaimer}}</view>
+    </view>
+
+    <view class="tabbar">
+      <view class="tab" bindtap="goBackHome"><text class="tab-icon">历</text><text>吉历</text></view>
+      <view class="tab" bindtap="goMarketPage"><text class="tab-icon">盘</text><text>大盘</text></view>
+      <view class="tab active" bindtap="goChartPage"><text class="tab-icon">命</text><text>命盘</text></view>
+      <view class="tab" bindtap="goProfilePage"><text class="tab-icon">我</text><text>我的</text></view>
+    </view>
+  </view>
+</view>

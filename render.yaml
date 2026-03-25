@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: mirror-lake-api
+    runtime: node
+    plan: free
+    autoDeploy: true
+    buildCommand: npm install
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false
+      - key: PG_POOL_SIZE
+        value: 5
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5
+      - key: WX_APPID
+        sync: false
+      - key: WX_APP_SECRET
+        sync: false
+      - key: WX_SUBSCRIBE_TEMPLATE_DAILY
+        sync: false
+      - key: WX_SUBSCRIBE_TEMPLATE_PREMIUM
+        sync: false
+      - key: WX_PAY_MCHID
+        sync: false
+      - key: WX_PAY_CERT_SERIAL
+        sync: false
+      - key: WX_PAY_PRIVATE_KEY_PATH
+        sync: false
+      - key: WX_PAY_NOTIFY_URL
+        sync: false

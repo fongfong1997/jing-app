@@ -1,0 +1,144 @@
+<view class="app">
+  <view class="topbar">
+    <view class="topbar-brand">镜湖命书</view>
+    <view class="topbar-action" bindtap="goProfilePage">个人中心</view>
+  </view>
+
+  <view class="screen">
+    <view class="screen-texture"></view>
+
+    <view class="header">
+      <view class="header-ornament orbit-left"></view>
+      <view class="header-ornament orbit-right"></view>
+      <view class="eyebrow">大盘 · 月历视图</view>
+      <view class="title serif">用日历看走势</view>
+      <view class="subcopy">按月查看整体气场，点击单日展开大盘提示，更适合排期、择日和判断节奏变化。</view>
+
+      <view class="hero-band" wx:if="{{summary}}">
+        <view class="hero-stat">
+          <view class="hero-label">月均气势</view>
+          <view class="hero-value serif">{{summary.averageScore}}</view>
+        </view>
+        <view class="hero-stat">
+          <view class="hero-label">高势窗口</view>
+          <view class="hero-note">{{summary.bestDays[0] || '--'}}</view>
+        </view>
+        <view class="hero-stat">
+          <view class="hero-label">当前模式</view>
+          <view class="hero-note">{{selectedDay.filterName}}</view>
+        </view>
+      </view>
+
+      <view class="filter-row">
+        <view
+          wx:for="{{filters}}"
+          wx:key="key"
+          class="filter-chip {{activeFilter === item.key ? 'active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectFilter"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="calendar-card">
+      <view class="calendar-head">
+        <view class="calendar-title-group">
+          <view class="section-title serif">{{monthLabel}}</view>
+          <view class="subcopy">色块越深，表示当天越适合推进关键事项。</view>
+        </view>
+        <view class="calendar-nav">
+          <button class="nav-btn" bindtap="prevMonth">‹</button>
+          <button class="nav-btn" bindtap="nextMonth">›</button>
+        </view>
+      </view>
+
+      <view class="weekdays">
+        <text wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+      </view>
+
+      <view class="calendar-grid">
+        <view
+          wx:for="{{calendarDays}}"
+          wx:key="key"
+          class="day {{item.empty ? 'empty' : ''}} {{item.levelClass}} {{item.isActive ? 'active' : ''}}"
+          data-key="{{item.key}}"
+          data-day="{{item.day}}"
+          bindtap="selectDay"
+        >
+          <view wx:if="{{!item.empty}}" class="day-glow"></view>
+          <view wx:if="{{!item.empty}}" class="day-number serif">{{item.day}}</view>
+          <view wx:if="{{!item.empty}}" class="day-note">{{item.shortTag}}</view>
+          <view wx:if="{{!item.empty}}" class="day-score">{{item.score}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-card" wx:if="{{selectedDay}}">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">{{selectedDay.dateLabel}}</view>
+          <view class="detail-label">{{selectedDay.filterName}} · {{selectedDay.levelText}}</view>
+        </view>
+        <view class="badge serif">{{selectedDay.score}}</view>
+      </view>
+
+      <view class="detail-title serif">{{selectedDay.title}}</view>
+      <view class="detail-copy">{{selectedDay.opening}}</view>
+
+      <view class="detail-ribbon">
+        <view class="ribbon-dot"></view>
+        <text>今日大盘提示会优先影响 {{selectedDay.filterName}} 相关事项，适合先顺势再决策。</text>
+      </view>
+
+      <view class="hint-grid">
+        <view class="hint-box good">
+          <view class="hint-head">宜</view>
+          <view wx:for="{{selectedDay.good}}" wx:key="*this" class="hint-item">{{item}}</view>
+        </view>
+        <view class="hint-box bad">
+          <view class="hint-head">忌</view>
+          <view wx:for="{{selectedDay.bad}}" wx:key="*this" class="hint-item">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="cue-list">
+        <view wx:for="{{selectedDay.cues}}" wx:key="*this" class="cue-item">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="summary-card" wx:if="{{summary}}">
+      <view class="section-head">
+        <view>
+          <view class="section-title serif">本月摘要</view>
+          <view class="subcopy">适合先看高势窗口，再决定关键节点要不要推进。</view>
+        </view>
+      </view>
+
+      <view class="summary-grid">
+        <view class="summary-box">
+          <view class="summary-label">月均分</view>
+          <view class="summary-score serif">{{summary.averageScore}}</view>
+        </view>
+        <view class="summary-box">
+          <view class="summary-label">高势日</view>
+          <view class="summary-text">{{summary.bestDays.join(' / ')}}</view>
+        </view>
+        <view class="summary-box">
+          <view class="summary-label">收势日</view>
+          <view class="summary-text">{{summary.cautionDays.join(' / ')}}</view>
+        </view>
+      </view>
+
+      <view class="summary-story">{{summary.monthTheme}}</view>
+    </view>
+
+    <view class="tabbar">
+      <view class="tab" bindtap="goCalendarPage"><text class="tab-icon">历</text><text>吉历</text></view>
+      <view class="tab active"><text class="tab-icon">盘</text><text>大盘</text></view>
+      <view class="tab" bindtap="goChartPage"><text class="tab-icon">命</text><text>命盘</text></view>
+      <view class="tab" bindtap="goProfilePage"><text class="tab-icon">我</text><text>我的</text></view>
+    </view>
+  </view>
+</view>
